@@ -12,8 +12,8 @@ public class DMLinks {
         // We suppose that design transitions and evolution linksare created manually
 
         // Slices
-        Slice mm1 = new Slice("mm1", "commit-A");
-        Slice mm2 = new Slice("mm2", "commit-B");
+        Slice mm1 = new Slice("mm1", "42a815c");
+        Slice mm2 = new Slice("mm2", "5c03c9c");
 
         // Evolution Links
         List<EvolutionLink> links = List.of(
