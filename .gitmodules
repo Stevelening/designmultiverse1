@@ -1,0 +1,3 @@
+[submodule "metamodel"]
+	path = metamodel
+	url = ./metamodel.git
