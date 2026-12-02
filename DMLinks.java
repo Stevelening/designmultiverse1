@@ -1,23 +1,49 @@
-package design-multiverse1;
+package designmultiverse1;
+
+import java.util.List;
 
 /**
  *
  * @author leningzi
  */
 public class DMLinks {
-    // We suppose that design transitions are created manually
-    // Design Transitions
-    DesignTransition mm1_mm2 = new DesignTransition("mm1", "mm2");
-    
-    // Evolution Links
-    // todo (manually or automatically?)
-    
-    // A navigate function to navigate between slices through design transitions
-    public void navigate(DesignTransition dt){
-        // Forward move (s → t)
-        System.out.println("Moved from "+ dt.source + " to " + dt.target);
+
+    public static void main(String[] args) {
+        // We suppose that design transitions and evolution linksare created manually
+
+        // Slices
+        Slice mm1 = new Slice("mm1", "commit-A");
+        Slice mm2 = new Slice("mm2", "commit-B");
+
+        // Evolution Links
+        List<EvolutionLink> links = List.of(
+
+            new EvolutionLink(
+                new SliceElement("mm1", "Service"),
+                new SliceElement("mm2", "Service")
+            ),
+
+            new EvolutionLink(
+                new SliceElement("mm1", "Port"),
+                new SliceElement("mm2", "Port")
+            ),
+
+            new EvolutionLink(
+                new SliceElement("mm1", "Service.inPort"),
+                new SliceElement("mm2", "Service.ports")
+            ),
+
+            new EvolutionLink(
+                new SliceElement("mm1", "Service.outPort"),
+                new SliceElement("mm2", "Service.ports")
+            )
+        );
+
+        // Design Transition
+        DesignTransition mm1_mm2 = new DesignTransition(mm1, mm2, links);
+
+        // Display the design transition
+        System.out.println(mm1_mm2);
         
-        // Backward move (t → s)
-        System.out.println("Moved from "+ dt.target + " to " + dt.source);
     }
 }

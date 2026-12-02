@@ -1,16 +1,9 @@
-package design-multiverse1;
+package designmultiverse1;
 
 /**
  *
  * @author leningzi
  */
-public class EvolutionLink {
-    String source, target;
-    DesignTransition dt;
-    
-    public EvolutionLink(String source, String target, DesignTransition dt){
-        this.source = source;
-        this.target = target;
-        this.dt = dt;
-    }
-}
+
+// We are supposed to check that the source and target of the evolution link have the same nature.
+public record EvolutionLink(SliceElement source, SliceElement target) {}

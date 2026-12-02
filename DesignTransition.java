@@ -1,14 +1,9 @@
-package design-multiverse1;
+package designmultiverse1;
+
+import java.util.List;
 
 /**
  *
  * @author leningzi
  */
-public class DesignTransition {
-    String source, target;
-    
-    public DesignTransition(String source, String target){
-        this.source = source;
-        this.target = target;
-    }
-}
+public record DesignTransition(Slice source, Slice target, List<EvolutionLink> evolutionLinks) {}
