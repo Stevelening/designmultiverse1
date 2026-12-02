@@ -29,6 +29,16 @@ public class DMLinks {
             ),
 
             new EvolutionLink(
+                new SliceElement("mm1", "InPort"),
+                new SliceElement("mm2", "InPort")
+            ),
+
+            new EvolutionLink(
+                new SliceElement("mm1", "OutPort"),
+                new SliceElement("mm2", "OutPort")
+            ),
+
+            new EvolutionLink(
                 new SliceElement("mm1", "Service.inPort"),
                 new SliceElement("mm2", "Service.ports")
             ),
